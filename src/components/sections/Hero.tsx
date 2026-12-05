@@ -1,13 +1,26 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { WireframeSphere } from "@/components/animations/WireframeSphere";
 import { siteConfig } from "@/lib/constants";
+import { COOKIE_NOTICE_EVENT, COOKIE_NOTICE_KEY } from "@/components/layout/CookieNotice";
 
 export function Hero() {
   const shouldReduceMotion = useReducedMotion();
+  const [showChip, setShowChip] = useState(false);
+
+  useEffect(() => {
+    const sync = () => {
+      setShowChip(localStorage.getItem(COOKIE_NOTICE_KEY) === "dismissed");
+    };
+    sync();
+    window.addEventListener(COOKIE_NOTICE_EVENT, sync);
+    return () => window.removeEventListener(COOKIE_NOTICE_EVENT, sync);
+  }, []);
 
   return (
     <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 pt-16">
@@ -49,28 +62,44 @@ export function Hero() {
           <Button href={siteConfig.calendly} size="lg">
             Termin buchen →
           </Button>
-          <Button href="/kontakt" variant="ghost" size="lg">
-            Vision schmieden →
-          </Button>
-          <Button href="/arbeiten" variant="ghost" size="lg" className="border-border/40">
+          <Button href="/arbeiten" variant="ghost" size="lg">
             Unsere Arbeiten
           </Button>
         </motion.div>
 
-        <motion.p
-          className="mt-6 text-sm text-muted"
-          initial={shouldReduceMotion ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 1.2 }}
-        >
-          Wie gut ist deine Website?{" "}
-          <Link
-            href="/website-check"
-            className="whitespace-nowrap text-accent underline-offset-4 transition-colors hover:text-accent-hover hover:underline"
+        {showChip ? (
+          <motion.div
+            className="mt-8 flex justify-center"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.15 }}
           >
-            Kostenloser Check →
-          </Link>
-        </motion.p>
+            <Link
+              href="/#ueber"
+              className="group inline-flex items-center gap-3 rounded-full border border-border/60 bg-background/40 py-1.5 pl-1.5 pr-4 backdrop-blur-sm transition hover:border-accent/40"
+            >
+              <span className="relative h-10 w-10 overflow-hidden rounded-full border border-border/80 bg-[#0a0a0a]">
+                <Image
+                  src="/team/founder.jpg"
+                  alt=""
+                  fill
+                  sizes="40px"
+                  quality={85}
+                  priority
+                  className="object-cover object-[center_18%]"
+                />
+              </span>
+              <span className="text-left">
+                <span className="block text-sm text-foreground transition group-hover:text-accent">
+                  {siteConfig.founder} · persönlich
+                </span>
+                <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                  Ein Ansprechpartner
+                </span>
+              </span>
+            </Link>
+          </motion.div>
+        ) : null}
 
         <motion.p
           className="mt-14 font-mono text-[10px] uppercase tracking-[0.3em] text-muted/60"

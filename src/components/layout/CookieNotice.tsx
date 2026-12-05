@@ -3,19 +3,24 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-const storageKey = "youforge-cookie-notice";
+export const COOKIE_NOTICE_KEY = "youforge-cookie-notice";
+export const COOKIE_NOTICE_EVENT = "youforge-cookie-dismissed";
 
 export function CookieNotice() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (localStorage.getItem(storageKey) === "dismissed") return;
+    if (localStorage.getItem(COOKIE_NOTICE_KEY) === "dismissed") {
+      window.dispatchEvent(new Event(COOKIE_NOTICE_EVENT));
+      return;
+    }
     setVisible(true);
   }, []);
 
   function dismiss() {
-    localStorage.setItem(storageKey, "dismissed");
+    localStorage.setItem(COOKIE_NOTICE_KEY, "dismissed");
     setVisible(false);
+    window.dispatchEvent(new Event(COOKIE_NOTICE_EVENT));
   }
 
   if (!visible) return null;
@@ -24,7 +29,7 @@ export function CookieNotice() {
     <div
       role="dialog"
       aria-label="Hinweis zu externen Diensten"
-      className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-2xl rounded-2xl border border-border bg-background/95 p-4 shadow-lg backdrop-blur-sm sm:inset-x-6 sm:p-5"
+      className="fixed bottom-4 right-4 z-50 w-[min(100%-2rem,22rem)] rounded-xl border border-border bg-background/95 p-3.5 shadow-lg backdrop-blur-sm sm:bottom-5 sm:right-5 sm:p-4"
     >
       <p className="text-sm leading-relaxed text-muted">
         Beim Klick auf{" "}

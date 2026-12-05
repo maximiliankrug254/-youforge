@@ -6,6 +6,12 @@ import { chaosTags, orderSteps, painPoints } from "@/lib/constants";
 
 export function ChaosOrder() {
   const shouldReduceMotion = useReducedMotion();
+  // Gleiche initial-Styles auf Server und Client — sonst Hydration-Mismatch
+  // (useReducedMotion ist SSR null, Client true/false).
+  const motionTransition = (delay: number) => ({
+    duration: shouldReduceMotion ? 0 : 0.45,
+    delay: shouldReduceMotion ? 0 : delay,
+  });
 
   return (
     <section className="relative border-t border-border px-6 py-32 lg:px-8">
@@ -14,9 +20,10 @@ export function ChaosOrder() {
           <SectionLabel number="02" title="REALITÄT" align="center" />
           <motion.h2
             className="mt-6 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl"
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            transition={motionTransition(0)}
           >
             Erkennst du dich?
           </motion.h2>
@@ -57,10 +64,10 @@ export function ChaosOrder() {
                   left: tag.left,
                   rotate: `${tag.rotate}deg`,
                 }}
-                initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.8 }}
+                initial={{ opacity: 0, scale: 0.8 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
+                transition={motionTransition(i * 0.08)}
               >
                 <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-chaos" />
                 {tag.label}
@@ -77,10 +84,10 @@ export function ChaosOrder() {
               {orderSteps.map((step, i) => (
                 <motion.div
                   key={step}
-                  initial={shouldReduceMotion ? false : { opacity: 0, x: 30 }}
+                  initial={{ opacity: 0, x: 30 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: i * 0.12 }}
+                  transition={motionTransition(i * 0.12)}
                 >
                   <div className="flex items-center gap-3 rounded border border-border bg-surface/80 px-4 py-3 font-mono text-xs uppercase tracking-wider">
                     <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
@@ -97,9 +104,10 @@ export function ChaosOrder() {
 
         <motion.div
           className="mt-16 max-w-md space-y-3"
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
+          transition={motionTransition(0)}
         >
           {painPoints.map((point) => (
             <p key={point} className="text-sm leading-relaxed text-muted">

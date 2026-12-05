@@ -7,7 +7,6 @@ import { siteConfig } from "@/lib/constants";
 
 const trustChips = [
   "Antwort in 24h",
-  `Du sprichst mit ${siteConfig.founder}`,
   "Kein Mindestbudget-Theater",
 ];
 
@@ -103,20 +102,15 @@ export function Founder() {
 
           <FadeIn delay={0.1} className="w-full min-w-0 max-w-xl lg:max-w-2xl">
             <p className="text-xl leading-snug text-foreground/90 sm:text-2xl">
-              YouForge ist kein anonymes Studio. Ich bin {siteConfig.founder}.
+              Kein anonymes Studio — du arbeitest direkt mit mir.
             </p>
             <p className="mt-5 text-lg text-muted leading-relaxed">
               Ich baue digitale Auftritte für Betriebe, die zu gut sind für eine
-              Website, die nach 2014 aussieht — und zu beschäftigt, um sich
-              selbst drum zu kümmern. Schmieden heißt: zuhören, klar denken,
-              dann bauen.
-            </p>
-            <p className="mt-4 text-lg text-foreground/80 leading-relaxed">
-              Du sprichst mit dem, der die Seite macht. Nicht mit einer
-              Folien-Agentur.
+              Website von 2014 — und zu beschäftigt, um sich selbst drum zu
+              kümmern. Zuhören, klar denken, dann bauen.
             </p>
             <p className="mt-5 font-mono text-sm uppercase tracking-[0.16em] text-accent">
-              Ein Ansprechpartner. Von Briefing bis Launch.
+              Von Briefing bis Launch.
             </p>
 
             <ul className="mt-6 flex flex-wrap gap-2">
