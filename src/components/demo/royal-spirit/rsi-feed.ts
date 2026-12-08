@@ -1,0 +1,110 @@
+import { RSI_IMG } from "@/components/demo/royal-spirit/rsi-config";
+
+const reel = (code: string) => `https://www.instagram.com/royal_spirit_ink/reel/${code}/`;
+const post = (code: string) => `https://www.instagram.com/royal_spirit_ink/p/${code}/`;
+const file = (code: string) => `/demo/royal-spirit-ink/feed/${code}.mp4`;
+
+export const RSI_HERO_REEL = file("Df4xD5SA8p4");
+
+export const RSI_FEED_LEAD = "From the studio’s own Instagram.";
+
+export const RSI_FEED = [
+  {
+    id: "koi",
+    lane: "piece" as const,
+    kind: "image" as const,
+    src: RSI_IMG.koi,
+    width: 1440,
+    height: 1831,
+    title: "Koi",
+    meta: "18 Nov 2026",
+    caption: "Koi and lotus.",
+    href: post("Df4xg55Aa5j"),
+  },
+  {
+    id: "mask",
+    lane: "piece" as const,
+    kind: "image" as const,
+    src: RSI_IMG.mask,
+    width: 1440,
+    height: 1586,
+    title: "Black and grey",
+    meta: "2 Dec 2026",
+    caption: "Mask and lotus.",
+    href: post("DgcGK6mg7NP"),
+  },
+  {
+    id: "cover",
+    lane: "piece" as const,
+    kind: "image" as const,
+    src: RSI_IMG.cover,
+    width: 2048,
+    height: 2048,
+    title: "Cover-up",
+    meta: "30 Nov 2026",
+    caption: "Upper back, before and after.",
+    href: post("DgXqVLXE0xi"),
+  },
+  {
+    id: "cartoon",
+    lane: "piece" as const,
+    kind: "video" as const,
+    src: file("Df4vijUAC4u"),
+    title: "Cartoon",
+    meta: "18 Nov 2026",
+    caption: "Cartoon, comic.",
+    href: reel("Df4vijUAC4u"),
+  },
+  {
+    id: "script",
+    lane: "piece" as const,
+    kind: "image" as const,
+    src: RSI_IMG.script,
+    width: 1440,
+    height: 1440,
+    title: "Fine line",
+    meta: "20 Nov 2026",
+    caption: "A complex piece.",
+    href: post("Df9OLmYHUK6"),
+  },
+  {
+    id: "yug",
+    lane: "day" as const,
+    kind: "video" as const,
+    src: file("DgptiLZFQ8H"),
+    title: "Yug gasss tonnn",
+    meta: "Reel",
+    caption: "Their caption, as posted.",
+    href: reel("DgptiLZFQ8H"),
+  },
+  {
+    id: "work",
+    lane: "day" as const,
+    kind: "video" as const,
+    src: file("DgrcomMAWU2"),
+    title: "Good day for work",
+    meta: "Reel",
+    caption: "A session in progress.",
+    href: reel("DgrcomMAWU2"),
+  },
+  {
+    id: "studio",
+    lane: "day" as const,
+    kind: "video" as const,
+    src: file("Df6X6lwAdYO"),
+    title: "In the studio",
+    meta: "18 Nov 2026",
+    caption: "Tattoo and piercing.",
+    href: reel("Df6X6lwAdYO"),
+  },
+  {
+    id: "dance",
+    lane: "day" as const,
+    kind: "video" as const,
+    src: file("CxsaidZy0g1"),
+    title: "Balinese mask",
+    meta: "27 Sep 2023",
+    caption: "Topeng bujuh.",
+    href: reel("CxsaidZy0g1"),
+  },
+] as const;
