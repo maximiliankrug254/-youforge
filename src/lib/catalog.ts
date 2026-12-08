@@ -9,9 +9,23 @@ export type CatalogStyle = {
   height: number;
   /** z. B. Onepager — zusätzlich zur Branche */
   format?: string;
+  /** Mehrere Demos unter einer TOC-Bezeichnung (z. B. International) */
+  group?: string;
 };
 
-/** Lookbook: eine Live-Demo pro Branche. Kein Filter, kein Portfolio. */
+export type CatalogNavItem = {
+  id: string;
+  industry: string;
+  format?: string;
+  title?: string;
+  demos: CatalogStyle[];
+};
+
+export function isExternalCatalogHref(href: string) {
+  return href.startsWith("http://") || href.startsWith("https://");
+}
+
+/** Lookbook: eine Live-Demo pro Branche — außer gruppierte Einträge. */
 export const catalogStyles: CatalogStyle[] = [
   {
     slug: "syn",
@@ -135,4 +149,63 @@ export const catalogStyles: CatalogStyle[] = [
     height: 1080,
     format: "Onepager",
   },
+  {
+    slug: "royal-spirit-ink",
+    industry: "International",
+    group: "international",
+    title: "Royal Spirit",
+    line: "Bali · Tattoo Studio, Ink und Piercing.",
+    href: "/demo/royal-spirit-ink",
+    image: "/portfolio/royal-spirit-website.jpg",
+    width: 1920,
+    height: 1080,
+    format: "Tattoo",
+  },
+  {
+    slug: "aprilia-rent",
+    industry: "International",
+    group: "international",
+    title: "Aprilia",
+    line: "Bali · Roller zur Villa. WhatsApp, fertig.",
+    href: "https://aprilia-rent.vercel.app/en",
+    image: "/portfolio/aprilia-rent-website.jpg",
+    width: 1920,
+    height: 1080,
+    format: "Rent",
+  },
 ];
+
+/** TOC / Abschnitte: gruppierte Demos erscheinen einmal. */
+export function getCatalogNavItems(
+  styles: CatalogStyle[] = catalogStyles
+): CatalogNavItem[] {
+  const items: CatalogNavItem[] = [];
+  const groupIndex = new Map<string, number>();
+
+  for (const style of styles) {
+    if (style.group) {
+      const existing = groupIndex.get(style.group);
+      if (existing !== undefined) {
+        items[existing].demos.push(style);
+        continue;
+      }
+      groupIndex.set(style.group, items.length);
+      items.push({
+        id: style.group,
+        industry: style.industry,
+        demos: [style],
+      });
+      continue;
+    }
+
+    items.push({
+      id: style.slug,
+      industry: style.industry,
+      format: style.format,
+      title: style.title,
+      demos: [style],
+    });
+  }
+
+  return items;
+}

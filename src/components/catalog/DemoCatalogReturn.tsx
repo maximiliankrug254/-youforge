@@ -8,7 +8,9 @@ import { catalogStyles } from "@/lib/catalog";
 export function DemoCatalogReturn() {
   const pathname = usePathname();
   const inCatalog = catalogStyles.some(
-    (s) => pathname === s.href || pathname.startsWith(`${s.href}/`)
+    (s) =>
+      s.href.startsWith("/") &&
+      (pathname === s.href || pathname.startsWith(`${s.href}/`))
   );
 
   if (!inCatalog) return null;

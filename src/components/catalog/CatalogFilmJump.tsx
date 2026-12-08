@@ -1,10 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { catalogStyles } from "@/lib/catalog";
+import { catalogStyles, getCatalogNavItems } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 
 export function CatalogFilmJump({ className }: { className?: string }) {
+  const stile = getCatalogNavItems().length;
+
   return (
     <div
       className={cn(
@@ -18,7 +20,7 @@ export function CatalogFilmJump({ className }: { className?: string }) {
             Filmstreifen · springen
           </p>
           <p className="hidden font-mono text-[9px] uppercase tracking-[0.16em] text-muted/70 sm:block">
-            {String(catalogStyles.length).padStart(2, "0")} Stile
+            {String(stile).padStart(2, "0")} Stile
           </p>
         </div>
 

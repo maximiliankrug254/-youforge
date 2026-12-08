@@ -3,7 +3,7 @@ import Link from "next/link";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { Button } from "@/components/ui/Button";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { catalogStyles } from "@/lib/catalog";
+import { catalogStyles, getCatalogNavItems } from "@/lib/catalog";
 
 const TEASER_COUNT = 8;
 
@@ -22,7 +22,7 @@ function SprocketRow({ count = 14 }: { count?: number }) {
 
 export function CatalogTeaser() {
   const styles = catalogStyles.slice(0, TEASER_COUNT);
-  const total = catalogStyles.length;
+  const total = getCatalogNavItems().length;
 
   return (
     <section className="border-t border-border px-6 py-32 lg:px-8">

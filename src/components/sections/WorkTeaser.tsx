@@ -23,7 +23,7 @@ export function WorkTeaser() {
     <section className="border-t border-border px-6 py-32 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <FadeIn>
-          <SectionLabel number="06" title="ARBEITEN" />
+          <SectionLabel number="10" title="ARBEITEN" />
           <h2 className="mt-6 text-3xl font-bold tracking-tight sm:text-4xl">
             Was wir geschmiedet haben.
           </h2>

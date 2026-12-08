@@ -27,10 +27,10 @@ export default function Home() {
       <WebsiteCheckTeaser />
       <ServicesShowcase />
       <ProcessTimeline />
-      <WorkTeaser />
       <CatalogTeaser />
       <ChatDemo />
       <Founder />
+      <WorkTeaser />
       <CTA />
     </>
   );
