@@ -1,21 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Outfit } from "next/font/google";
 import { RSI } from "@/components/demo/royal-spirit/rsi-config";
-
-const display = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-rsi-display",
-  display: "swap",
-});
-
-const sans = Outfit({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-rsi-sans",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Royal Spirit Ink Bali | Living Demo",
@@ -55,9 +39,11 @@ export default function RoyalSpiritLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div
-      className={`rsi-demo ${display.variable} ${sans.variable} min-h-dvh bg-[#090807] text-white antialiased`}
-    >
+    <div className="rsi-demo min-h-dvh bg-[#090807] text-white antialiased">
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Outfit:wght@300;400;500;600&display=swap"
+      />
       <style>{`
         body:has(.rsi-demo) header:not([data-rsi-nav]),
         body:has(.rsi-demo) footer,
@@ -65,11 +51,14 @@ export default function RoyalSpiritLayout({
           display: none !important;
         }
         .rsi-demo {
-          font-family: var(--font-rsi-sans), sans-serif;
+          font-family: Outfit, sans-serif;
           overflow-x: clip;
         }
         .rsi-demo .font-rsi-display {
-          font-family: var(--font-rsi-display), Georgia, serif;
+          font-family: "Cormorant Garamond", Georgia, serif;
+        }
+        .rsi-demo .font-rsi-sans {
+          font-family: Outfit, sans-serif;
         }
         .rsi-demo ::selection {
           background: #c6a36a;
