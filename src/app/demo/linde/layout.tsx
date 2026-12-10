@@ -1,21 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Outfit } from "next/font/google";
 import { LindeLenis } from "@/components/demo/linde/LindeLenis";
-
-const display = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-linde-display",
-  display: "swap",
-});
-
-const sans = Outfit({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-linde-sans",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Linde — Strauß der Woche | Living Demo",
@@ -39,7 +23,7 @@ export const viewport: Viewport = {
 export default function LindeDemoLayout({ children }: { children: React.ReactNode }) {
   return (
     <div
-      className={`${display.variable} ${sans.variable} linde-demo min-h-dvh bg-[var(--linde-paper)] text-[var(--linde-ink)] antialiased`}
+      className="linde-demo min-h-dvh bg-[var(--linde-paper)] text-[var(--linde-ink)] antialiased"
       style={
         {
           "--linde-paper": "#f3e4d4",
@@ -52,6 +36,10 @@ export default function LindeDemoLayout({ children }: { children: React.ReactNod
         } as React.CSSProperties
       }
     >
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Outfit:wght@400;500;600&display=swap"
+      />
       <style>{`
         body:has(.linde-demo) header:not([data-linde-nav]),
         body:has(.linde-demo) footer,
@@ -59,7 +47,9 @@ export default function LindeDemoLayout({ children }: { children: React.ReactNod
           display: none !important;
         }
         .linde-demo {
-          font-family: var(--font-linde-sans), system-ui, sans-serif;
+          --font-linde-sans: Outfit, system-ui, sans-serif;
+          --font-linde-display: "Cormorant Garamond", Georgia, serif;
+          font-family: var(--font-linde-sans);
           overflow-x: clip;
           hyphens: none;
           overflow-wrap: normal;
