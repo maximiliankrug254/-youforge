@@ -150,6 +150,17 @@ export const catalogStyles: CatalogStyle[] = [
     format: "Onepager",
   },
   {
+    slug: "linde",
+    industry: "Floristik",
+    title: "Linde",
+    line: "Strauß der Woche, 19,90 €, Abholung.",
+    href: "/demo/linde",
+    image: "/demo/linde/ranunkel-shop.jpg",
+    width: 1800,
+    height: 1200,
+    format: "Onepager",
+  },
+  {
     slug: "royal-spirit-ink",
     industry: "International",
     group: "international",

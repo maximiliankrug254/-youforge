@@ -340,6 +340,31 @@ export const portfolioProjects: PortfolioProject[] = [
     year: "2026",
   },
   {
+    slug: "linde",
+    title: "Linde",
+    subtitle: "Strauß der Woche",
+    category: "Website · Floristik · Onepager",
+    status: "live",
+    description:
+      "Living Demo für einen Blumenladen: Film im Hero, Festpreis 19,90 € und Abholung in der ersten Ansicht.",
+    challenge:
+      "Floristik-Seiten versinken in Galerien. Der Strauß der Woche, der Preis und die Abholung kommen zu spät.",
+    solution:
+      "Hero mit Film, Aktionskarte und Vorbestellung zur Abholung. Warmes Licht, ruhige Typografie, eine Zahl.",
+    result:
+      "In wenigen Sekunden ist klar, was diese Woche kostet und wann der Strauß abzuholen ist.",
+    highlights: [
+      "Film im Hero",
+      "Aktionskarte für 19,90 €",
+      "Abholung Mo–Fr und Samstag",
+      "Bewegte Bildleiste",
+    ],
+    image: "/demo/linde/ranunkel-shop.jpg",
+    href: "/demo/linde",
+    featured: false,
+    year: "2026",
+  },
+  {
     slug: "ast-asche",
     title: "Ast & Asche",
     subtitle: "Manufaktur für Holz und Ton",
