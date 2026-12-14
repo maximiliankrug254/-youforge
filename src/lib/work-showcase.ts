@@ -39,6 +39,12 @@ const EXTRA_PANELS: Record<string, string[]> = {
     "/demo/linde/rose-eukalyptus.jpg",
     "/demo/linde/weiss-papier.jpg",
   ],
+  aue: [
+    "/demo/aue/haltung.jpg",
+    "/demo/aue/folge.jpg",
+    "/demo/aue/gespraech.jpg",
+    "/demo/aue/nacken.jpg",
+  ],
   youforge: ["/portfolio/youforge.png"],
   "salon-website": ["/portfolio/salon-website.png"],
   wolff: [

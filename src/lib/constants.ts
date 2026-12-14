@@ -365,6 +365,31 @@ export const portfolioProjects: PortfolioProject[] = [
     year: "2026",
   },
   {
+    slug: "aue",
+    title: "Praxis Aue",
+    subtitle: "Termin mit Preis",
+    category: "Website · Heilpraktik · Onepager",
+    status: "live",
+    description:
+      "Living Demo für eine Praxis: Osteopathie und Heilpraktiker-Gespräch, Preis und Zeitfenster in der ersten Ansicht.",
+    challenge:
+      "Praxis-Seiten verstecken Termin, Dauer und Preis hinter Galerien und Fließtext.",
+    solution:
+      "Hero mit Praxisraum, Terminkarte und Anfrage. Helles Leinen, ruhige Typografie, eine Zahl.",
+    result:
+      "In wenigen Sekunden ist klar, was der Termin kostet und wann er liegt.",
+    highlights: [
+      "Terminkarte im Hero",
+      "Sechs Leistungen von 85 € bis 140 €",
+      "Vormittag und Nachmittag",
+      "Anfrage bleibt in der Seite",
+    ],
+    image: "/demo/aue/erst.jpg",
+    href: "/demo/aue",
+    featured: false,
+    year: "2026",
+  },
+  {
     slug: "ast-asche",
     title: "Ast & Asche",
     subtitle: "Manufaktur für Holz und Ton",

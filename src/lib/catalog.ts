@@ -161,6 +161,17 @@ export const catalogStyles: CatalogStyle[] = [
     format: "Onepager",
   },
   {
+    slug: "aue",
+    industry: "Heilpraktik",
+    title: "Praxis Aue",
+    line: "Termin, Dauer, Preis. Osteopathie und Gespräch.",
+    href: "/demo/aue",
+    image: "/demo/aue/erst.jpg",
+    width: 1800,
+    height: 1200,
+    format: "Onepager",
+  },
+  {
     slug: "royal-spirit-ink",
     industry: "International",
     group: "international",
