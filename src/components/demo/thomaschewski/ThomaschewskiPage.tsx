@@ -1,0 +1,386 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
+import { tc, tcFacts, tcFilms, tcHeroFilm, tcJobsFilm, tcPhotos, tcWorks } from "@/components/demo/thomaschewski/content";
+
+function Film({
+  src,
+  poster,
+  alt,
+  className,
+}: {
+  src: string;
+  poster: string;
+  alt: string;
+  className?: string;
+}) {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video || reduce) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) video.play().catch(() => undefined);
+        else video.pause();
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(video);
+    return () => io.disconnect();
+  }, [reduce]);
+
+  if (reduce) {
+    return <img src={poster} alt={alt} className={className} />;
+  }
+
+  return (
+    <video
+      ref={ref}
+      className={className}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      poster={poster}
+      aria-hidden={alt === "" ? true : undefined}
+    >
+      <source src={src} type="video/mp4" />
+    </video>
+  );
+}
+
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+export function ThomaschewskiPage() {
+  const reduceMotion = useReducedMotion();
+  const [solid, setSolid] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setSolid(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const rise = (delay: number) =>
+    reduceMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 28 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.8, ease: EASE, delay },
+        };
+
+  return (
+    <div className="bg-[#f4f7f8] text-[#14181c]">
+      <header
+        data-tc-nav
+        className={`fixed inset-x-0 top-0 z-40 ${solid ? "bg-[#f4f7f8]/95 text-[#14181c] shadow-[0_1px_0_rgba(20,24,28,0.08)] backdrop-blur-md" : "bg-gradient-to-b from-black/75 to-transparent text-white"}`}
+      >
+        <div className="tc-wrap flex items-center justify-between gap-4 py-4">
+          <a href="#top" className="tc-display text-[1.35rem] font-semibold leading-none tracking-[-0.03em] sm:text-2xl">
+            Thomaschewski
+          </a>
+          <nav
+            className={`hidden items-center gap-8 text-sm font-medium md:flex ${solid ? "text-[#14181c]/70" : "text-white/75"}`}
+            aria-label="Seite"
+          >
+            <a href="#arbeit" className="hover:text-[var(--tc-sky)]">
+              Gewerke
+            </a>
+            <a href="#betrieb" className="hover:text-[var(--tc-sky)]">
+              Betrieb
+            </a>
+            <a href="#stellen" className="hover:text-[var(--tc-sky)]">
+              Stellen
+            </a>
+            <a href="#kontakt" className="hover:text-[var(--tc-sky)]">
+              Kontakt
+            </a>
+          </nav>
+          <a
+            href={tc.phoneHref}
+            className="inline-flex min-h-11 items-center bg-[var(--tc-sky)] px-4 text-sm font-semibold text-[#041018]"
+          >
+            Anrufen
+          </a>
+        </div>
+      </header>
+
+      <main className="pb-24 lg:pb-0">
+        <section id="top" className="relative isolate min-h-[100svh] overflow-hidden bg-black text-white">
+          <Film
+            src={tcHeroFilm.src}
+            poster={tcHeroFilm.poster}
+            alt={tcHeroFilm.alt}
+            className="absolute inset-0 h-full w-full object-cover object-[center_28%]"
+          />
+          <div
+            className="pointer-events-none absolute -left-[6%] bottom-[8%] h-[36vw] w-[36vw] rounded-full bg-[radial-gradient(circle,rgba(0,170,228,0.18),transparent_70%)] blur-3xl"
+            aria-hidden
+          />
+          <div
+            className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,9,12,0.78)_0%,rgba(7,9,12,0.28)_48%,rgba(7,9,12,0.34)_100%)]"
+            aria-hidden
+          />
+
+          <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1440px] flex-col justify-end px-5 pb-28 pt-24 sm:px-8 lg:px-12 lg:pb-16">
+            <motion.p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--tc-sky)]" {...rise(0)}>
+              <span className="mr-2 inline-block h-1.5 w-1.5 bg-[var(--tc-sky)] align-middle" aria-hidden />
+              {tc.place}
+            </motion.p>
+            <motion.h1
+              className="tc-display mt-4 max-w-[12ch] text-[clamp(4.2rem,16vw,8.5rem)] font-semibold leading-[0.84] tracking-[-0.045em]"
+              {...rise(0.08)}
+            >
+              Tiefbau
+              <span className="mt-1 block text-[clamp(1.7rem,5.4vw,3.4rem)] font-medium tracking-[-0.04em] text-[var(--tc-sky)]">
+                seit 1989
+              </span>
+            </motion.h1>
+            <motion.p className="mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg" {...rise(0.18)}>
+              Straßenbau, Erdbau und Leitungsbau für Städte, Gemeinden und Unternehmen. Die Thomaschewski
+              GmbH ist ein Familienunternehmen. Das Handwerk ist in der vierten Generation.
+            </motion.p>
+            <motion.div className="mt-8 flex flex-wrap gap-3" {...rise(0.28)}>
+              <a
+                href={tc.phoneHref}
+                className="inline-flex min-h-12 items-center bg-[var(--tc-sky)] px-5 text-sm font-semibold text-[#041018]"
+              >
+                {tc.phoneDisplay}
+              </a>
+              <a
+                href="#stellen"
+                className="inline-flex min-h-12 items-center bg-white px-5 text-sm font-semibold text-[#041018]"
+              >
+                Bewerbung
+              </a>
+              <a
+                href={`mailto:${tc.email}?subject=Anfrage%20Tiefbau`}
+                className="inline-flex min-h-12 items-center border border-white/35 px-5 text-sm font-semibold text-white"
+              >
+                Nachricht schreiben
+              </a>
+            </motion.div>
+          </div>
+        </section>
+
+        <section className="px-3 py-3 sm:px-4 sm:py-4 lg:px-6" aria-label="Aus dem Betrieb">
+          <ul className="mx-auto grid max-w-[1440px] grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+            {tcPhotos.map((photo) => (
+              <li key={photo.src} className="aspect-square overflow-hidden bg-[#d5e3ea]">
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={640}
+                  height={640}
+                  className={`h-full w-full object-cover ${photo.focus}`}
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="bg-[var(--tc-sky)] text-[#041018]" aria-label="Eckdaten">
+          <dl className="mx-auto grid max-w-[1440px] sm:grid-cols-2 lg:grid-cols-4">
+            {tcFacts.map((fact) => (
+              <div key={fact.value} className="border-b border-[#041018]/15 px-5 py-8 last:border-b-0 sm:px-8 lg:border-b-0 lg:border-l lg:px-8 lg:first:border-l-0">
+                <dt className="tc-display text-[clamp(3.2rem,6vw,4.6rem)] font-semibold leading-none tracking-[-0.045em]">
+                  {fact.value}
+                </dt>
+                <dd className="mt-3 max-w-[22ch] text-sm leading-relaxed text-[#041018]/80">{fact.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section id="arbeit" className="px-5 py-16 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
+          <div className="mx-auto max-w-[1440px]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--tc-sky-deep)]">Gewerke</p>
+            <h2 className="tc-display mt-3 max-w-[14ch] text-[clamp(2.6rem,7vw,4.6rem)] font-semibold leading-[0.9] tracking-[-0.04em]">
+              Straße, Erde, Leitung
+            </h2>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#14181c]/75 sm:text-lg">
+              Ein Ansprechpartner für alle drei. Der Sitz ist Großen-Buseck, der Einsatz liegt vor allem im
+              Postleitzahlgebiet 35.
+            </p>
+            <ol className="mt-12 border-t border-[#14181c]/12">
+              {tcWorks.map((work) => (
+                <li key={work.title} className="grid gap-3 border-b border-[#14181c]/12 py-8 lg:grid-cols-12 lg:items-start lg:gap-8 lg:py-10">
+                  <p className="text-sm font-semibold tracking-[0.18em] text-[var(--tc-sky-deep)] lg:col-span-1">{work.n}</p>
+                  <h3 className="tc-display text-[clamp(2.2rem,5vw,3.6rem)] font-semibold leading-[0.92] tracking-[-0.04em] lg:col-span-4">
+                    {work.title}
+                  </h3>
+                  <p className="max-w-xl text-base leading-relaxed text-[#14181c]/75 sm:text-lg lg:col-span-7 lg:pt-2">
+                    {work.text}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="px-4 pb-8 sm:px-6 lg:px-10" aria-label="Straßenbau und Erdbau">
+          <div className="mx-auto grid max-w-[1440px] gap-4 md:grid-cols-2 md:gap-5">
+            {tcFilms.map((film) => (
+              <figure key={film.src} className="relative aspect-video overflow-hidden rounded-[1.6rem] sm:rounded-[1.85rem]">
+                <Film
+                  src={film.src}
+                  poster={film.poster}
+                  alt={film.alt}
+                  className={`absolute inset-0 h-full w-full object-cover ${film.focus}`}
+                />
+                <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent px-5 pb-16 pt-12 text-sm font-medium text-white lg:pb-5">
+                  {film.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        <section id="betrieb" className="px-5 py-16 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
+          <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--tc-sky-deep)]">Betrieb</p>
+              <h2 className="tc-display mt-3 text-[clamp(2.6rem,7vw,4.4rem)] font-semibold leading-[0.9] tracking-[-0.04em]">
+                Aus Großen-Buseck
+              </h2>
+              <p className="mt-6 max-w-md text-base leading-relaxed text-[#14181c]/75 sm:text-lg">
+                Mittelständisches Familienunternehmen aus Großen-Buseck. Tiefbau mit vollem Einsatz in der
+                Region. Die GmbH gibt es seit 1989. Im Tiefbau ist die Familie länger dabei.
+              </p>
+              <p className="mt-4 max-w-md text-base leading-relaxed text-[#14181c]/75 sm:text-lg">
+                Geführt wird der Betrieb von Armin Thomaschewski und Boris Thomaschewski.
+              </p>
+            </div>
+            <dl className="border-t border-[#14181c]/12 lg:col-span-7">
+              {[
+                ["Sitz", `${tc.street}, ${tc.city}`],
+                ["Register", tc.register],
+                ["Einsatz", "Vor allem Postleitzahlgebiet 35"],
+                ["Instagram", "Aktuelle Bilder im Highlight „Was so los ist“"],
+              ].map(([term, detail]) => (
+                <div key={term} className="grid gap-1 border-b border-[#14181c]/12 py-5 sm:grid-cols-[9rem_1fr] sm:gap-6 sm:py-6">
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--tc-sky-deep)]">{term}</dt>
+                  <dd className="text-base text-[#14181c]/85 sm:text-lg">{detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <section id="stellen" className="relative isolate min-h-[78vh] overflow-hidden bg-black text-white">
+          <Film
+            src={tcJobsFilm.src}
+            poster={tcJobsFilm.poster}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,9,12,0.7),rgba(7,9,12,0.28))]" aria-hidden />
+          <div className="relative z-10 mx-auto flex min-h-[78vh] max-w-[1440px] flex-col justify-end px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--tc-sky)] [text-shadow:0_1px_8px_rgba(0,0,0,0.85)]">
+              Team
+            </p>
+            <h2 className="tc-display mt-3 max-w-[10ch] text-[clamp(3.4rem,12vw,7rem)] font-semibold leading-[0.86] tracking-[-0.045em]">
+              Wir suchen Mitarbeiter
+            </h2>
+            <p className="mt-5 max-w-md text-base text-white/80 sm:text-lg">
+              Aktuelle Stellen stehen auf Instagram, im Highlight „Offene Stellen“.
+            </p>
+            <a
+              href={`mailto:${tc.jobsEmail}?subject=Bewerbung`}
+              className="mt-5 block max-w-full break-words text-lg font-semibold tracking-tight text-white underline decoration-white/50 underline-offset-4"
+            >
+              {tc.jobsEmail}
+            </a>
+            <a
+              href={`mailto:${tc.jobsEmail}?subject=Bewerbung`}
+              className="mt-6 inline-flex min-h-12 w-fit items-center bg-[var(--tc-sky)] px-5 text-sm font-semibold text-[#041018]"
+            >
+              Bewerbung schreiben
+            </a>
+          </div>
+        </section>
+
+        <section id="kontakt" className="px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-28">
+          <div className="mx-auto max-w-[1440px]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--tc-sky-deep)]">
+              Erreichbar in {tc.place}
+            </p>
+            <h2 className="tc-display mt-4 text-[clamp(2.6rem,9vw,6.6rem)] font-semibold leading-none tracking-[-0.045em] text-[var(--tc-sky-deep)]">
+              <a href={tc.phoneHref} className="hover:text-[#041018]">
+                {tc.phoneDisplay}
+              </a>
+            </h2>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#14181c]/75 sm:text-lg">
+              Rufen Sie an oder schreiben Sie uns. Nennen Sie den Ort, das Gewerk und worum es geht.
+            </p>
+            <div className="mt-10 grid gap-8 border-t border-[#14181c]/12 pt-8 sm:grid-cols-3">
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--tc-sky-deep)]">Adresse</p>
+                <p className="mt-2 text-[#14181c]/75">
+                  {tc.name}
+                  <br />
+                  {tc.street}
+                  <br />
+                  {tc.city}
+                </p>
+              </div>
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--tc-sky-deep)]">E-Mail</p>
+                <a href={`mailto:${tc.email}`} className="mt-2 block font-medium break-words text-[#14181c] hover:text-[var(--tc-sky-deep)]">
+                  {tc.email}
+                </a>
+              </div>
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--tc-sky-deep)]">Instagram</p>
+                <a
+                  href={tc.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 block font-medium text-[#14181c] hover:text-[var(--tc-sky-deep)]"
+                >
+                  {tc.instagramHandle}
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer data-tc-foot className="border-t border-[#14181c]/10 px-5 pb-28 pt-6 text-sm text-[#14181c]/55 lg:px-12 lg:pb-6">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-6 gap-y-2">
+          <Link href="/demo/thomaschewski/impressum" className="text-[#14181c]/80 hover:text-[#14181c]">
+            Impressum
+          </Link>
+          <Link href="/demo/thomaschewski/datenschutz" className="text-[#14181c]/80 hover:text-[#14181c]">
+            Datenschutz
+          </Link>
+          <span>Entwurf für die {tc.name}</span>
+        </div>
+      </footer>
+
+      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-[#14181c]/10 bg-[#f4f7f8]/95 px-3 py-2.5 backdrop-blur-md lg:hidden pb-[max(0.65rem,env(safe-area-inset-bottom))]">
+        <div className="mx-auto flex max-w-lg gap-2">
+          <a
+            href={tc.phoneHref}
+            className="inline-flex min-h-12 flex-1 items-center justify-center bg-[var(--tc-sky)] text-sm font-semibold text-[#041018]"
+          >
+            Anrufen
+          </a>
+          <a
+            href="#kontakt"
+            className="inline-flex min-h-12 flex-1 items-center justify-center border border-[#14181c]/20 text-sm font-semibold text-[#14181c]"
+          >
+            Anfrage
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
