@@ -62,6 +62,21 @@ export const tcFilms = [
   },
 ] as const;
 
+/** Stellenanzeige, von der Firma als aktuell bestätigt. GaLaBau nur als gesuchter Beruf. */
+export const tcRoles = [
+  "Baumaschinenführer",
+  "Tief- oder Straßenbauer",
+  "GaLaBauer",
+  "Lkw-Fahrer (CE)",
+] as const;
+
+export const tcJobTerms = [
+  "Geregelte, familienfreundliche Arbeitszeiten",
+  "30 Tage Urlaub und Urlaubsgeld",
+  "Möglichkeiten zu Fortbildungen",
+  "Tariflich geregelter Lohn",
+] as const;
+
 export const tcJobsFilm = {
   src: "/demo/thomaschewski/film-weich-luft.mp4",
   poster: "/demo/thomaschewski/poster-weich-luft.jpg",

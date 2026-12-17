@@ -3,7 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { tc, tcFacts, tcFilms, tcHeroFilm, tcJobsFilm, tcPhotos, tcWorks } from "@/components/demo/thomaschewski/content";
+import {
+  tc,
+  tcFacts,
+  tcFilms,
+  tcHeroFilm,
+  tcJobTerms,
+  tcJobsFilm,
+  tcPhotos,
+  tcRoles,
+  tcWorks,
+} from "@/components/demo/thomaschewski/content";
 
 function Film({
   src,
@@ -274,36 +284,62 @@ export function ThomaschewskiPage() {
           </div>
         </section>
 
-        <section id="stellen" className="relative isolate min-h-[78vh] overflow-hidden bg-black text-white">
-          <Film
-            src={tcJobsFilm.src}
-            poster={tcJobsFilm.poster}
-            alt=""
-            className="absolute inset-0 h-full w-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,9,12,0.7),rgba(7,9,12,0.28))]" aria-hidden />
-          <div className="relative z-10 mx-auto flex min-h-[78vh] max-w-[1440px] flex-col justify-end px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--tc-sky)] [text-shadow:0_1px_8px_rgba(0,0,0,0.85)]">
-              Team
-            </p>
-            <h2 className="tc-display mt-3 max-w-[10ch] text-[clamp(3.4rem,12vw,7rem)] font-semibold leading-[0.86] tracking-[-0.045em]">
-              Wir suchen Mitarbeiter
-            </h2>
-            <p className="mt-5 max-w-md text-base text-white/80 sm:text-lg">
-              Aktuelle Stellen stehen auf Instagram, im Highlight „Offene Stellen“.
-            </p>
-            <a
-              href={`mailto:${tc.jobsEmail}?subject=Bewerbung`}
-              className="mt-5 block max-w-full break-words text-lg font-semibold tracking-tight text-white underline decoration-white/50 underline-offset-4"
-            >
-              {tc.jobsEmail}
-            </a>
-            <a
-              href={`mailto:${tc.jobsEmail}?subject=Bewerbung`}
-              className="mt-6 inline-flex min-h-12 w-fit items-center bg-[var(--tc-sky)] px-5 text-sm font-semibold text-[#041018]"
-            >
-              Bewerbung schreiben
-            </a>
+        <section id="stellen">
+          <div className="relative isolate min-h-[48svh] overflow-hidden bg-black text-white sm:min-h-[56vh]">
+            <Film
+              src={tcJobsFilm.src}
+              poster={tcJobsFilm.poster}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,9,12,0.72),rgba(7,9,12,0.28))]" aria-hidden />
+            <div className="relative z-10 mx-auto flex min-h-[48svh] max-w-[1440px] flex-col justify-end px-5 py-12 sm:min-h-[56vh] sm:px-8 lg:px-12 lg:py-16">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--tc-sky)] [text-shadow:0_1px_8px_rgba(0,0,0,0.85)]">
+                Team
+              </p>
+              <h2 className="tc-display mt-3 max-w-[10ch] text-[clamp(3.2rem,10vw,6.2rem)] font-semibold leading-[0.86] tracking-[-0.045em]">
+                Wir suchen Mitarbeiter
+              </h2>
+            </div>
+          </div>
+          <div className="px-5 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
+            <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-2 lg:gap-20">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--tc-sky-deep)]">Gesucht</p>
+                <ul className="mt-4 border-t border-[#14181c]/12">
+                  {tcRoles.map((role) => (
+                    <li key={role} className="border-b border-[#14181c]/12 py-4 text-lg font-medium sm:text-xl">
+                      {role}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--tc-sky-deep)]">Konditionen</p>
+                <ul className="mt-4 border-t border-[#14181c]/12">
+                  {tcJobTerms.map((term) => (
+                    <li key={term} className="border-b border-[#14181c]/12 py-4 text-base text-[#14181c]/85 sm:text-lg">
+                      {term}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div className="mx-auto mt-12 max-w-[1440px]">
+              <p className="text-base text-[#14181c]/75 sm:text-lg">Bewerbung per Mail an</p>
+              <a
+                href={`mailto:${tc.jobsEmail}?subject=Bewerbung`}
+                className="mt-2 block max-w-full break-words text-lg font-semibold tracking-tight text-[var(--tc-sky-deep)] underline decoration-[var(--tc-sky)]/40 underline-offset-4 sm:text-xl"
+              >
+                {tc.jobsEmail}
+              </a>
+              <a
+                href={`mailto:${tc.jobsEmail}?subject=Bewerbung`}
+                className="mt-6 inline-flex min-h-12 w-fit items-center bg-[var(--tc-sky)] px-5 text-sm font-semibold text-[#041018]"
+              >
+                Bewerbung schreiben
+              </a>
+            </div>
           </div>
         </section>
 
