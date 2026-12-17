@@ -40,6 +40,7 @@ export default function ThomaschewskiLayout({ children }: { children: React.Reac
           --tc-void: #07090c;
           --tc-sky: #00aae4;
           --tc-sky-deep: #0077b3;
+          --tc-red: #e30513;
           --tc-ink: #f4f7f8;
           --tc-muted: rgba(244, 247, 248, 0.72);
           --tc-line: rgba(255, 255, 255, 0.14);
@@ -76,7 +77,7 @@ export default function ThomaschewskiLayout({ children }: { children: React.Reac
           top: 0;
           z-index: 20;
           background: #07090c;
-          border-bottom: 2px solid var(--tc-sky);
+          border-bottom: 3px solid var(--tc-red);
         }
         .tc-header-inner {
           display: flex;

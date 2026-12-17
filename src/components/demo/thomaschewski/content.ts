@@ -77,6 +77,28 @@ export const tcJobTerms = [
   "Tariflich geregelter Lohn",
 ] as const;
 
+/** Nur der Ablauf für die Vorführung. Keine Fragen der Firma. */
+export const tcApplyDemo = {
+  note: "Beispiel für den Ablauf. Die Kreuze und die offenen Fragen sind Platzhalter und noch nicht die Fragen der Firma.",
+  checks: [
+    "Führerschein der Klasse B",
+    "Führerschein der Klasse CE",
+    "Erfahrung auf dem Bagger",
+    "Erfahrung im Straßenbau",
+    "Erfahrung im Erdbau",
+    "Erfahrung im Leitungsbau",
+    "Einsatz im Postleitzahlgebiet 35 möglich",
+    "Arbeit zu den genannten Zeiten möglich",
+    "Abgeschlossene Ausbildung im Bau",
+    "Arbeit im Team",
+  ],
+  opens: [
+    "Seit wann arbeiten Sie im Tiefbau oder im Bau?",
+    "Welche Maschinen und Fahrzeuge fahren Sie?",
+    "Ab wann können Sie anfangen?",
+  ],
+} as const;
+
 export const tcJobsFilm = {
   src: "/demo/thomaschewski/film-weich-luft.mp4",
   poster: "/demo/thomaschewski/poster-weich-luft.jpg",

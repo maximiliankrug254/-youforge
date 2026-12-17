@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
+import { BewerbungDialog } from "@/components/demo/thomaschewski/BewerbungDialog";
 import {
   tc,
   tcFacts,
@@ -66,9 +67,37 @@ function Film({
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
+function InstagramRail() {
+  return (
+    <a
+      href={tc.instagram}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Instagram: ${tc.instagramHandle}`}
+      className="group fixed right-0 z-30 flex items-center overflow-hidden rounded-l-full border border-r-0 border-white/10 bg-[#07090c]/90 text-white shadow-[0_12px_40px_rgba(7,9,12,0.35)] backdrop-blur-md bottom-[calc(5.35rem+env(safe-area-inset-bottom))] lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2"
+    >
+      <span className="grid h-12 w-12 shrink-0 place-items-center bg-[var(--tc-red)]">
+        <svg viewBox="0 0 24 24" aria-hidden className="h-5 w-5">
+          <rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5" fill="none" stroke="white" strokeWidth="1.7" />
+          <circle cx="12" cy="12" r="4" fill="none" stroke="white" strokeWidth="1.7" />
+          <circle cx="17.15" cy="6.85" r="0.95" fill="white" />
+        </svg>
+      </span>
+      <span className="grid grid-cols-[0fr] transition-[grid-template-columns] duration-300 ease-out motion-reduce:transition-none lg:group-hover:grid-cols-[1fr] lg:group-focus-visible:grid-cols-[1fr]">
+        <span className="overflow-hidden">
+          <span className="block whitespace-nowrap px-3.5 text-sm font-medium tracking-tight">
+            {tc.instagramHandle}
+          </span>
+        </span>
+      </span>
+    </a>
+  );
+}
+
 export function ThomaschewskiPage() {
   const reduceMotion = useReducedMotion();
   const [solid, setSolid] = useState(false);
+  const [applyOpen, setApplyOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 24);
@@ -90,11 +119,17 @@ export function ThomaschewskiPage() {
     <div className="bg-[#f4f7f8] text-[#14181c]">
       <header
         data-tc-nav
-        className={`fixed inset-x-0 top-0 z-40 ${solid ? "bg-[#f4f7f8]/95 text-[#14181c] shadow-[0_1px_0_rgba(20,24,28,0.08)] backdrop-blur-md" : "bg-gradient-to-b from-black/75 to-transparent text-white"}`}
+        className={`fixed inset-x-0 top-0 z-40 ${solid ? "bg-[#f4f7f8]/95 text-[#14181c] backdrop-blur-md" : "bg-gradient-to-b from-black/75 to-transparent text-white"}`}
       >
-        <div className="tc-wrap flex items-center justify-between gap-4 py-4">
-          <a href="#top" className="tc-display text-[1.35rem] font-semibold leading-none tracking-[-0.03em] sm:text-2xl">
-            Thomaschewski
+        <div className="tc-wrap flex items-center justify-between gap-3 py-2.5">
+          <a href="#top" className="shrink-0 bg-white px-2 py-1">
+            <img
+              src="/demo/thomaschewski/logo.png"
+              alt="Thomaschewski Tiefbau"
+              width={1400}
+              height={478}
+              className="h-12 w-auto max-w-[58vw] object-contain object-left sm:h-[4.5rem] sm:max-w-[360px]"
+            />
           </a>
           <nav
             className={`hidden items-center gap-8 text-sm font-medium md:flex ${solid ? "text-[#14181c]/70" : "text-white/75"}`}
@@ -120,6 +155,7 @@ export function ThomaschewskiPage() {
             Anrufen
           </a>
         </div>
+        <div className="h-[3px] bg-[var(--tc-red)]" aria-hidden />
       </header>
 
       <main className="pb-24 lg:pb-0">
@@ -164,12 +200,13 @@ export function ThomaschewskiPage() {
               >
                 {tc.phoneDisplay}
               </a>
-              <a
-                href="#stellen"
+              <button
+                type="button"
+                onClick={() => setApplyOpen(true)}
                 className="inline-flex min-h-12 items-center bg-white px-5 text-sm font-semibold text-[#041018]"
               >
-                Bewerbung
-              </a>
+                Jetzt bewerben
+              </button>
               <a
                 href={`mailto:${tc.email}?subject=Anfrage%20Tiefbau`}
                 className="inline-flex min-h-12 items-center border border-white/35 px-5 text-sm font-semibold text-white"
@@ -254,33 +291,32 @@ export function ThomaschewskiPage() {
         </section>
 
         <section id="betrieb" className="px-5 py-16 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
-          <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--tc-sky-deep)]">Betrieb</p>
-              <h2 className="tc-display mt-3 text-[clamp(2.6rem,7vw,4.4rem)] font-semibold leading-[0.9] tracking-[-0.04em]">
-                Aus Großen-Buseck
-              </h2>
-              <p className="mt-6 max-w-md text-base leading-relaxed text-[#14181c]/75 sm:text-lg">
-                Mittelständisches Familienunternehmen aus Großen-Buseck. Tiefbau mit vollem Einsatz in der
-                Region. Die GmbH gibt es seit 1989. Im Tiefbau ist die Familie länger dabei.
+          <div className="mx-auto grid max-w-[1440px] items-center gap-10 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-6">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--tc-sky-deep)]">
+                Familie aus Großen-Buseck
               </p>
-              <p className="mt-4 max-w-md text-base leading-relaxed text-[#14181c]/75 sm:text-lg">
-                Geführt wird der Betrieb von Armin Thomaschewski und Boris Thomaschewski.
+              <h2
+                aria-label="Armin Thomaschewski und Boris Thomaschewski"
+                className="tc-display mt-3 max-w-[12ch] text-[clamp(2.8rem,7vw,4.8rem)] font-semibold leading-[0.92] tracking-[-0.04em]"
+              >
+                Armin und Boris
+              </h2>
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-[#14181c]/75 sm:text-lg">
+                Wir führen den Betrieb in der vierten Generation. Unsere GmbH gibt es seit 1989. Im Tiefbau
+                ist unsere Familie schon länger dabei.
+              </p>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#14181c]/75 sm:text-lg">
+                {`Von der ${tc.street} in Buseck aus sind wir unterwegs, vor allem im Postleitzahlgebiet\u00a035.`}
               </p>
             </div>
-            <dl className="border-t border-[#14181c]/12 lg:col-span-7">
-              {[
-                ["Sitz", `${tc.street}, ${tc.city}`],
-                ["Register", tc.register],
-                ["Einsatz", "Vor allem Postleitzahlgebiet 35"],
-                ["Instagram", "Aktuelle Bilder im Highlight „Was so los ist“"],
-              ].map(([term, detail]) => (
-                <div key={term} className="grid gap-1 border-b border-[#14181c]/12 py-5 sm:grid-cols-[9rem_1fr] sm:gap-6 sm:py-6">
-                  <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--tc-sky-deep)]">{term}</dt>
-                  <dd className="text-base text-[#14181c]/85 sm:text-lg">{detail}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="overflow-hidden rounded-[1.6rem] bg-[#d5e3ea] sm:rounded-[1.85rem] lg:col-span-6">
+              <img
+                src={tcPhotos[3].src}
+                alt={tcPhotos[3].alt}
+                className={`aspect-[4/3] w-full object-cover ${tcPhotos[3].focus}`}
+              />
+            </div>
           </div>
         </section>
 
@@ -333,12 +369,13 @@ export function ThomaschewskiPage() {
               >
                 {tc.jobsEmail}
               </a>
-              <a
-                href={`mailto:${tc.jobsEmail}?subject=Bewerbung`}
+              <button
+                type="button"
+                onClick={() => setApplyOpen(true)}
                 className="mt-6 inline-flex min-h-12 w-fit items-center bg-[var(--tc-sky)] px-5 text-sm font-semibold text-[#041018]"
               >
-                Bewerbung schreiben
-              </a>
+                Jetzt bewerben
+              </button>
             </div>
           </div>
         </section>
@@ -400,6 +437,9 @@ export function ThomaschewskiPage() {
           <span>Entwurf für die {tc.name}</span>
         </div>
       </footer>
+
+      <InstagramRail />
+      <BewerbungDialog open={applyOpen} onClose={() => setApplyOpen(false)} />
 
       <div className="fixed inset-x-0 bottom-0 z-50 border-t border-[#14181c]/10 bg-[#f4f7f8]/95 px-3 py-2.5 backdrop-blur-md lg:hidden pb-[max(0.65rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto flex max-w-lg gap-2">
