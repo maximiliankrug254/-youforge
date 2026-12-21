@@ -83,6 +83,27 @@ const nextConfig: NextConfig = {
         destination: "/404",
         permanent: true,
       },
+      // Anatolia-Demo offline — Kundenfotos und Kontaktdaten nicht mehr ausliefern
+      {
+        source: "/demo/anatolia",
+        destination: "/404",
+        permanent: true,
+      },
+      {
+        source: "/demo/anatolia/:path*",
+        destination: "/404",
+        permanent: true,
+      },
+      {
+        source: "/demo/anatolia-bau",
+        destination: "/404",
+        permanent: true,
+      },
+      {
+        source: "/demo/anatolia-bau/:path*",
+        destination: "/404",
+        permanent: true,
+      },
     ];
   },
   images: {

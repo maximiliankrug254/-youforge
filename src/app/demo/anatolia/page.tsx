@@ -1,5 +1,8 @@
-import { AnaPage } from "@/components/demo/anatolia/AnaPage";
+import { notFound } from "next/navigation";
 
-export default function AnatoliaDemoPage() {
-  return <AnaPage />;
+/** Kunden-Demo offline — Route liefert 404 */
+export const dynamic = "force-dynamic";
+
+export default function AnatoliaOfflinePage() {
+  notFound();
 }

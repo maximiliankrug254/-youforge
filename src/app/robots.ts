@@ -6,7 +6,14 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/impressum", "/datenschutz", "/demo/raumkontrast"],
+      disallow: [
+        "/impressum",
+        "/datenschutz",
+        "/demo/raumkontrast",
+        "/demo/anatolia",
+        "/demo/anatolia-bau",
+        "/demo/strassen-galabau",
+      ],
     },
     sitemap: `${getSiteUrl()}/sitemap.xml`,
   };
