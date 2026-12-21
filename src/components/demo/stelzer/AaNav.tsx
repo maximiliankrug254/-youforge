@@ -69,29 +69,35 @@ export function AaNav() {
               Menü
             </button>
             <a
-              href="/demo/stelzer-hesselmann#ablauf"
+              href="/demo/a1-dachwelt#ablauf"
               className="hidden text-[10px] uppercase tracking-[0.28em] opacity-70 transition hover:opacity-100 sm:inline"
             >
               Ablauf
             </a>
           </div>
 
-          <a href="/demo/stelzer-hesselmann" className="relative block h-10 w-[148px] sm:h-11 sm:w-[168px]">
-            <Image
-              src={ink ? AA_IMG.logoInk : AA_IMG.logo}
-              alt={AA.brand.full}
-              fill
-              sizes="168px"
-              className="object-contain object-center"
-            />
+          <a
+            href="/demo/a1-dachwelt"
+            className={`relative block h-9 w-[132px] shrink-0 overflow-hidden rounded-full px-2 sm:h-11 sm:w-[176px] sm:px-3 ${
+              ink ? "bg-transparent" : "bg-white/90"
+            }`}
+          >
+            <span className="relative block h-full w-full">
+              <Image
+                src={AA_IMG.logo}
+                alt={AA.brand.full}
+                fill
+                sizes="176px"
+                className="object-contain object-center"
+              />
+            </span>
           </a>
 
           <div className="flex items-center gap-3">
-            <span className="hidden text-[10px] uppercase tracking-[0.28em] sm:inline">De</span>
             <AaButton
               href={`tel:${AA.contact.phoneTel}`}
               className={
-                "bg-[var(--aa-roof)] px-5 py-2 text-[var(--aa-cream)] hover:brightness-110"
+                "bg-[var(--aa-roof)] px-3 py-2 text-[var(--aa-cream)] hover:brightness-110 sm:px-5"
               }
             >
               Anrufen
@@ -110,9 +116,9 @@ export function AaNav() {
             transition={{ duration: 0.85, ease: AA_EASE }}
           >
             <p className="font-aa-display text-[clamp(2.6rem,8vw,5.5rem)] leading-[0.9] tracking-[-0.04em]">
-              Stelzer
+              A1
               <br />
-              &amp; Heßelmann
+              Dachwelt
             </p>
             <p className="mt-4 text-[11px] uppercase tracking-[0.32em] opacity-50">
               {AA.makers.wood.name} · {AA.makers.clay.name}

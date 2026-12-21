@@ -3,7 +3,7 @@ import { AaLegal } from "@/components/demo/stelzer/AaLegal";
 import { AA_IMPRESSUM } from "@/components/demo/stelzer/aa-legal";
 
 export const metadata: Metadata = {
-  title: "Impressum | Stelzer & Heßelmann",
+  title: "Impressum | A1 Dachwelt",
   robots: { index: false, follow: false },
 };
 

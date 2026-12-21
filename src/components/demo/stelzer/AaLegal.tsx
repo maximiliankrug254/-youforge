@@ -8,7 +8,7 @@ export function AaLegal({ title, blocks }: { title: string; blocks: readonly AaL
     <main className="relative z-10">
       <AaAmbient />
       <article className="relative z-10 mx-auto max-w-[720px] px-5 pb-24 pt-32 text-[var(--aa-ink)] sm:px-8">
-        <Link href="/demo/stelzer-hesselmann" className="text-[15px] underline underline-offset-4">
+        <Link href="/demo/a1-dachwelt" className="text-[15px] underline underline-offset-4">
           Zurück zur Startseite
         </Link>
         <h1 className="mt-8 font-aa-display text-[clamp(2.8rem,6vw,4.4rem)] leading-none tracking-[-0.03em]">

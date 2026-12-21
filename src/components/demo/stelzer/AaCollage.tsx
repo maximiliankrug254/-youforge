@@ -23,9 +23,9 @@ export function AaCollage() {
       <AaReveal className="relative z-10 text-center">
         <p className="text-[10px] uppercase tracking-[0.42em] opacity-50">+++ Auf dem Dach +++</p>
         <h2 className="mt-6 font-aa-display text-[clamp(2.2rem,6vw,4.4rem)] leading-[0.95] tracking-[-0.03em]">
-          Fläche, First,
+          Dach, Fassade,
           <br />
-          Fenster, Blech.
+          Kamin, Rinne.
         </h2>
       </AaReveal>
 

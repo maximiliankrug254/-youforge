@@ -11,22 +11,17 @@ export const AA_LEGAL_NOTE =
 export const AA_IMPRESSUM: AaLegalBlock[] = [
   {
     heading: "Anbieter",
-    paragraphs: [
-      firm,
-      AA.place.address1,
-      AA.place.address2,
-      "Deutschland",
-    ],
+    paragraphs: [firm, AA.place.address1, AA.place.address2, "Deutschland"],
   },
   {
     heading: "Vertreten durch",
-    paragraphs: ["Geschäftsführer: Marcel Stelzer und Georg Heßelmann"],
+    paragraphs: ["Jürgen Klein und Sarah Virginia Klein"],
   },
   {
     heading: "Kontakt",
     paragraphs: [
       `Telefon: ${AA.contact.phoneDisplay}`,
-      `Mobil: ${AA.contact.mobileDisplay}`,
+      `Telefax: ${AA.contact.faxDisplay}`,
       `E-Mail: ${AA.contact.email}`,
     ],
   },
@@ -35,12 +30,14 @@ export const AA_IMPRESSUM: AaLegalBlock[] = [
     paragraphs: [AA.legal.court],
   },
   {
-    heading: "Kammer",
-    paragraphs: [`Handwerkskammer ${AA.legal.chamber.replace("HWK ", "")}`],
+    heading: "Umsatzsteuer",
+    paragraphs: [`Umsatzsteuer-Identifikationsnummer: ${AA.legal.vat}`],
   },
   {
-    heading: "Umsatzsteuer",
-    paragraphs: [AA.legal.vat],
+    heading: "Streitbeilegung",
+    paragraphs: [
+      "Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.",
+    ],
   },
 ];
 
@@ -49,6 +46,7 @@ export const AA_DATENSCHUTZ: AaLegalBlock[] = [
     heading: "Verantwortlich",
     paragraphs: [
       `${firm}, ${address}.`,
+      `Vertreten durch Jürgen Klein und Sarah Virginia Klein.`,
       `E-Mail: ${AA.contact.email}. Telefon: ${AA.contact.phoneDisplay}.`,
     ],
   },
@@ -56,20 +54,17 @@ export const AA_DATENSCHUTZ: AaLegalBlock[] = [
     heading: "Diese Demo",
     paragraphs: [
       "Die Seite hat kein Formular und kein Kundenkonto. Es wird hier kein Profil von Ihnen angelegt.",
-      "Wenn Sie anrufen, eine E-Mail schreiben oder WhatsApp öffnen, verlassen Sie diese Seite. Für diesen Weg gilt dann der jeweilige Dienst.",
+      "Wenn Sie anrufen oder eine E-Mail schreiben, verlassen Sie diese Seite. Für diesen Weg gilt dann der jeweilige Dienst.",
+      "Die veröffentlichte Website des Betriebs nennt als Hoster Strato. Diese Demo läuft getrennt davon.",
     ],
   },
   {
     heading: "Cookies",
-    paragraphs: [
-      "Auf dieser Demo setzen wir keine Cookies für Statistik oder Werbung.",
-    ],
+    paragraphs: ["Auf dieser Demo setzen wir keine Cookies für Statistik oder Werbung."],
   },
   {
     heading: "Ihre Rechte",
-    paragraphs: [
-      "Auskunft, Berichtigung und Löschung richten Sie an die Adresse oben.",
-    ],
+    paragraphs: ["Auskunft, Berichtigung und Löschung richten Sie an die Adresse oben."],
   },
 ];
 
@@ -87,8 +82,8 @@ export const AA_AGB: AaLegalBlock[] = [
   {
     heading: "Angebot und Annahme",
     paragraphs: [
-      `Aufträge der ${firm} kommen durch Angebot und Annahme zustande.`,
-      "Maßgeblich ist das schriftliche Angebot, das Sie von uns erhalten.",
+      "Nach der Besichtigung erhalten Sie ein detailliertes und individuelles Angebot.",
+      "Nichts geschieht ohne Ihre Zustimmung. Maßgeblich ist das Angebot, das Sie vom Betrieb erhalten.",
     ],
   },
   {

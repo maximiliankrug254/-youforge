@@ -22,10 +22,10 @@ export function AaPieces() {
       <AaReveal className="px-5 pt-20 sm:px-8 lg:px-12">
         <p className="text-[13px] uppercase tracking-[0.18em] opacity-60">Leistungen</p>
         <h2 className="mt-4 max-w-5xl font-aa-display text-[clamp(2.6rem,6vw,5rem)] leading-[0.95] tracking-[-0.035em]">
-          Sechs Arbeiten, ein Betrieb.
+          Zwölf Leistungen, ein Betrieb.
         </h2>
         <p className="mt-4 max-w-xl text-[17px] leading-relaxed">
-          Vom Schaden am Flachdach bis zum Fenster und zur Anlage.
+          Von der Dachdeckung bis zur Wärmedämmung.
         </p>
       </AaReveal>
 
@@ -40,11 +40,19 @@ export function AaPieces() {
                     setActive(idx);
                     setFrame(0);
                   }}
-                  className={`flex w-full items-center gap-3 py-2 text-left font-aa-display text-[clamp(1.6rem,2.4vw,2.1rem)] leading-none tracking-[-0.03em] ${
+                  className={`flex w-full items-center gap-3 py-1.5 text-left font-aa-display text-[clamp(1.15rem,1.6vw,1.45rem)] leading-none tracking-[-0.03em] ${
                     idx === active ? "opacity-100" : "opacity-35 hover:opacity-70"
                   }`}
                 >
-                  {idx === active ? <span aria-hidden>◇</span> : <span className="w-3" />}
+                  <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-md">
+                    <Image
+                      src={p.icon}
+                      alt=""
+                      fill
+                      sizes="32px"
+                      className="object-cover"
+                    />
+                  </span>
                   {p.label}
                 </button>
               </li>
@@ -92,7 +100,7 @@ export function AaPieces() {
           <div className="relative h-[72vh] min-h-[420px] overflow-hidden rounded-[2rem]">
           <Image
             src={still}
-            alt={piece.label}
+            alt={`Demoaufnahme: ${piece.label}`}
             fill
             sizes="(max-width: 1024px) 100vw, 46vw"
             quality={90}

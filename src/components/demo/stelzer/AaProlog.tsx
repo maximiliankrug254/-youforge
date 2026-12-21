@@ -19,11 +19,10 @@ export function AaProlog() {
       <div className="mx-auto max-w-[1400px]">
         <p className="text-[13px] uppercase tracking-[0.18em] opacity-55">Die Gewerke</p>
         <h2 className="mt-4 max-w-4xl font-aa-display text-[clamp(2.2rem,5vw,4.2rem)] leading-[1.05] tracking-[-0.03em]">
-          Flachdach, Ziegel, Schiefer, Klempnerarbeit, Photovoltaik und VELUX.
-          Aus einer Hand.
+          Dachdeckung, Flachdach, Photovoltaik und Klempnerarbeit.
         </h2>
         <p className="mt-5 max-w-xl text-[17px] leading-relaxed">
-          Ob ein Schaden oder das ganze Dach: Wir sind für Sie da. Auch wenn Sie erst eine Frage zu Ihrem Haus haben.
+          Dazu Absturzsicherung, Fassade, Kamin, Dachrinnen, Dachfenster, Dämmung, Balkon, Sturmschäden und der Handel mit Baumaterial.
         </p>
       </div>
 
@@ -32,7 +31,7 @@ export function AaProlog() {
           <article key={step.n} className={`group relative overflow-hidden rounded-[1.8rem] ${TILE[i]}`}>
             <Image
               src={step.img}
-              alt={step.title}
+              alt={`Demoaufnahme: ${step.title}`}
               fill
               sizes={i === 0 ? "(max-width: 1024px) 100vw, 58vw" : "(max-width: 1024px) 50vw, 30vw"}
               quality={90}

@@ -3,7 +3,7 @@ import { AaLegal } from "@/components/demo/stelzer/AaLegal";
 import { AA_COOKIES } from "@/components/demo/stelzer/aa-legal";
 
 export const metadata: Metadata = {
-  title: "Cookies | Stelzer & Heßelmann",
+  title: "Cookies | A1 Dachwelt",
   robots: { index: false, follow: false },
 };
 

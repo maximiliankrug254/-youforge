@@ -52,18 +52,19 @@ export function AaHero() {
           {reduce ? (
             <Image
               src={AA_IMG.hero}
-              alt="Ziegeldächer in Oberhausen"
+              alt="Demoaufnahme: Dacharbeiten an einem Wohnhaus"
               fill
               priority
               quality={90}
               sizes="100vw"
-              className="object-cover"
+              className="object-cover object-center"
             />
           ) : (
             <video
               ref={videoRef}
-              className="absolute inset-0 z-[1] h-full w-full object-cover"
+              className="absolute inset-0 z-[1] h-full w-full object-cover object-center"
               src={AA_IMG.heroFilm}
+              poster={AA_IMG.hero}
               autoPlay
               muted
               loop
@@ -71,7 +72,7 @@ export function AaHero() {
               preload="auto"
             />
           )}
-          <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-black/25 via-transparent to-black/35" />
+          <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-black/45 via-black/15 to-black/55" />
           <motion.div className="absolute inset-x-0 top-0 z-[3] bg-[var(--aa-tan)]" style={{ height: edgeY }} />
           <motion.div className="absolute inset-x-0 bottom-0 z-[3] bg-[var(--aa-tan)]" style={{ height: edgeY }} />
           <motion.div className="absolute inset-y-0 left-0 z-[3] bg-[var(--aa-tan)]" style={{ width: edgeX }} />
@@ -87,9 +88,9 @@ export function AaHero() {
           style={reduce ? undefined : { opacity: ui }}
         >
           <div className="flex items-start justify-between gap-6">
-            <p className="text-[10px] uppercase tracking-[0.32em]">Bedachungen</p>
+            <p className="text-[10px] uppercase tracking-[0.32em]">Meisterbetrieb</p>
             <p className="hidden max-w-xs text-right text-[10px] uppercase leading-relaxed tracking-[0.18em] sm:block">
-              {AA.place.village}, {AA.place.region}
+              {AA.place.village} {AA.place.region}
             </p>
           </div>
 
@@ -104,10 +105,10 @@ export function AaHero() {
           </div>
 
           <div className="grid items-end gap-6 sm:grid-cols-3">
-            <p className="text-[10px] uppercase tracking-[0.2em]">Seit 2022</p>
-            <p className="text-[10px] uppercase tracking-[0.2em] sm:text-center">Eigenes Team</p>
+            <p className="text-[10px] uppercase tracking-[0.2em]">Meisterbetrieb</p>
+            <p className="text-[10px] uppercase tracking-[0.2em] sm:text-center">Klein Gruppe</p>
             <p className="text-[10px] uppercase tracking-[0.2em] sm:text-right">
-              {AA.place.village}, {AA.place.region}
+              {AA.place.village} {AA.place.region}
             </p>
           </div>
         </motion.div>

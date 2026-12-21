@@ -21,9 +21,9 @@ export function AaSeasons() {
           onClick={() => setOpen((v) => !v)}
         >
           <span>
-            <span className="text-[13px] uppercase tracking-[0.18em] opacity-55">Aktuelles</span>
+            <span className="text-[13px] uppercase tracking-[0.18em] opacity-55">Kundenstimmen</span>
             <span className="mt-2 block font-aa-display text-[clamp(2rem,4vw,3.2rem)] leading-none tracking-[-0.03em]">
-              Messe, Maifest, Verein.
+              Was Kunden geschrieben haben.
             </span>
           </span>
           <span className="pb-1 text-2xl leading-none" aria-hidden>

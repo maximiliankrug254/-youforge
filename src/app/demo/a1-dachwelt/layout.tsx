@@ -24,7 +24,7 @@ const sans = Syne({
 export const metadata: Metadata = {
   title: `${AA.brand.full} | Living Demo`,
   description:
-    "Dachdecker in Oberhausen-Holten. Flachdach, Ziegel, Schiefer, Klempner, Photovoltaik und VELUX. Living Demo von YouForge nach der Hülle von Ast & Asche.",
+    "Dachdecker-Meisterbetrieb in Duisburg. Living Demo von YouForge.",
   robots: { index: false, follow: false },
 };
 
@@ -35,7 +35,7 @@ export const viewport: Viewport = {
   themeColor: "#d8c7b0",
 };
 
-export default function StelzerHesselmannLayout({
+export default function A1DachweltLayout({
   children,
 }: {
   children: React.ReactNode;
@@ -49,7 +49,7 @@ export default function StelzerHesselmannLayout({
           "--aa-tan": "#d8c7b0",
           "--aa-tan-hot": "#e8d9c4",
           "--aa-cream": "#f6f0e6",
-          "--aa-roof": "#8c3a32",
+          "--aa-roof": "#2f9a3a",
           "--aa-ease": "cubic-bezier(0.16, 1, 0.3, 1)",
         } as React.CSSProperties
       }
